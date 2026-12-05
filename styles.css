@@ -301,6 +301,19 @@ header {
   align-items: flex-start;
 }
 
+.feature-list li code {
+  background: rgba(148, 163, 184, 0.14);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  color: var(--emerald-bright);
+}
+
+.accent-indigo .feature-list li code {
+  color: var(--indigo-bright);
+}
+
 .feature-list li::before {
   content: "✓";
   color: var(--emerald-bright);

@@ -13,6 +13,7 @@
   --indigo: #6366f1;
   --indigo-bright: #818cf8;
   --amber: #f59e0b;
+  --amber-bright: #fbbf24;
   --cyan: #22d3ee;
   --radius: 16px;
   --shadow: 0 28px 70px rgba(2, 6, 23, 0.6);
@@ -42,7 +43,7 @@ a:hover { text-decoration: underline; }
 }
 
 .wrap {
-  max-width: 1140px;
+  max-width: 1260px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -174,8 +175,8 @@ header {
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .product-card {
@@ -196,6 +197,7 @@ header {
 
 .product-card.accent-emerald:hover { border-color: rgba(52, 211, 153, 0.45); }
 .product-card.accent-indigo:hover { border-color: rgba(129, 140, 248, 0.45); }
+.product-card.accent-amber:hover { border-color: rgba(251, 191, 36, 0.45); }
 
 .shot-link {
   display: block;
@@ -279,6 +281,21 @@ header {
   border: 1px solid rgba(129, 140, 248, 0.32);
 }
 
+.badge-amber {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--amber-bright);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+}
+
+.product-desc code {
+  background: rgba(148, 163, 184, 0.14);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  color: var(--amber-bright);
+}
+
 .product-desc {
   margin: 0 0 16px;
   color: var(--text-soft);
@@ -314,6 +331,10 @@ header {
   color: var(--indigo-bright);
 }
 
+.accent-amber .feature-list li code {
+  color: var(--amber-bright);
+}
+
 .feature-list li::before {
   content: "✓";
   color: var(--emerald-bright);
@@ -323,6 +344,10 @@ header {
 
 .accent-indigo .feature-list li::before {
   color: var(--indigo-bright);
+}
+
+.accent-amber .feature-list li::before {
+  color: var(--amber-bright);
 }
 
 .card-actions {
@@ -358,6 +383,12 @@ header {
   color: #ffffff;
 }
 .btn-indigo:hover { background: var(--indigo-bright); }
+
+.btn-amber {
+  background: var(--amber);
+  color: #1c1200;
+}
+.btn-amber:hover { background: var(--amber-bright); }
 
 .btn-ghost {
   background: rgba(255, 255, 255, 0.04);
@@ -455,6 +486,10 @@ footer {
 
 .footer-links a { color: var(--text-muted); }
 .footer-links a:hover { color: var(--text); }
+
+@media (max-width: 1080px) {
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 900px) {
   .products-grid, .grid-3 { grid-template-columns: 1fr; }

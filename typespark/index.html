@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeSpark — Offline-First Text Expander &amp; Dynamic Templates for Chrome</title>
+  <meta name="description" content="100% free, zero-login Manifest V3 text expander for Chrome with unlimited snippets, interactive fill-in forms, live formulas, Autopilot tab-stepping, Command Palette, and 3-pane Studio IDE.">
+  <link rel="icon" type="image/png" href="assets/icon128.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-bar"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="assets/icon128.png" alt="TypeSpark icon">
+        <span>TypeSpark</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">← All Extensions</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#free">100% Free</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Manifest V3 Chrome Extension · 100% Free &amp; Offline-First</div>
+        <h1>Smart Text Expander <span class="accent">&amp; Dynamic Templates</span> Without Login Walls or Caps.</h1>
+        <p class="hero-sub">
+          Expand short triggers like <code>/sig</code>, <code>/fup</code>, <code>/quote</code>, and <code>/crm</code> into rich formatted emails, live-calculated fill-in forms, and multi-field Autopilot entries — stored 100% locally in Chrome with zero accounts, zero paywalls, and zero telemetry.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#free">100% Free Forever — Zero Paywalls</a>
+          <a class="btn btn-ghost" href="#screenshots">Explore Screenshots</a>
+          <a class="btn btn-ghost" href="privacy">Read Privacy Policy</a>
+        </div>
+        <div class="trust-strip">
+          <span><i class="dot"></i> Unlimited snippets &amp; templates</span>
+          <span><i class="dot dot-indigo"></i> Live <code>{= formula}</code> &amp; fill-in forms</span>
+          <span><i class="dot dot-cyan"></i> Instant <code>Alt+/</code> Command Palette</span>
+          <span><i class="dot dot-emerald"></i> Password, OTP &amp; card field guard</span>
+        </div>
+
+        <div class="hero-shot">
+          <img src="assets/screenshot-1-popup.png" alt="TypeSpark toolbar popup in Obsidian Dark and Studio Light modes">
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything Unlocked Out of the Box. Zero Cloud Lock-In.</h2>
+          <p>Engineered for support teams, engineers, recruiters, sales teams, and power typists who want programmable templates without snippet caps or mandatory cloud accounts.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill-tag pill-amber">Fill-In Forms</span>
+            <h3>Interactive Forms &amp; Live Formulas</h3>
+            <p>Build dynamic templates with <code>{formtext}</code>, <code>{formmenu}</code>, <code>{formdate}</code>, and <code>{formtoggle}</code>. An MV3-safe recursive-descent evaluator computes <code>{= expr}</code> formulas and <code>{if}/{else}</code> blocks live on every keystroke.</p>
+          </div>
+
+          <div class="card">
+            <span class="pill-tag pill-indigo">In-Page Overlays</span>
+            <h3>Command Palette &amp; Undo Toast</h3>
+            <p>Press <code>Alt+/</code> (or <code>Alt+Shift+K</code>) anywhere to fuzzy-search snippets with a live preview, see caret-anchored autocomplete hints while typing, and revert any accidental expansion in one click.</p>
+          </div>
+
+          <div class="card">
+            <span class="pill-tag pill-cyan">Form Autopilot</span>
+            <h3>Multi-Field Tab Stepping + Esc Abort</h3>
+            <p>Fill sequential CRM or web form fields automatically using <code>{key: tab}</code>, <code>{key: enter}</code>, <code>{click: selector=...}</code>, and <code>{wait: 200ms}</code> — with instant capture-phase <code>Esc</code> abort at any moment.</p>
+          </div>
+
+          <div class="card">
+            <span class="pill-tag pill-emerald">Rich &amp; Modern DOM</span>
+            <h3>Inputs, Rich Editors &amp; Shadow DOM</h3>
+            <p>Works across standard inputs, textareas, rich <code>contenteditable</code> composers (with sanitized HTML), and open Shadow DOM components — plus strict guards that never touch password, OTP, or payment fields.</p>
+          </div>
+
+          <div class="card">
+            <span class="pill-tag pill-amber">Smart Context</span>
+            <h3>Business-Day Math &amp; Page Vars</h3>
+            <p>Format dates with weekend-skipping business-day shifts (<code>+3bd</code>), extract live page title/URL/CSS selectors via <code>{site: ...}</code>, read <code>{clipboard}</code> on demand, and compose nested <code>{import: /shortcut}</code> snippets.</p>
+          </div>
+
+          <div class="card">
+            <span class="pill-tag pill-indigo">3-Pane Studio IDE</span>
+            <h3>Visual Builder, History &amp; Portable Packs</h3>
+            <p>Craft snippets with a 15-command Visual Builder, automatic prefix-shadow warnings, 15-version local revision rollback, 14-day local productivity analytics, and portable JSON/CSV/YAML import &amp; export.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>Three Purpose-Built Workspaces in Dark &amp; Light Modes</h2>
+          <p>Use the fast 400×580 toolbar popup, dock the persistent Chrome Side Panel, or open the full 3-pane Studio IDE.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="gallery-card">
+            <img src="assets/screenshot-2-forms-palette.png" alt="TypeSpark in-page Shadow DOM Fill-In Form Modal and fuzzy Command Palette">
+            <div class="gallery-caption">
+              <h3>In-Page Fill-In Forms &amp; Fuzzy Command Palette</h3>
+              <p>Isolated Shadow DOM overlays compute live pricing totals, conditional clauses, and instant snippet insertion without disturbing host page styles.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card">
+            <img src="assets/screenshot-3-studio.png" alt="TypeSpark 3-pane Studio IDE with Visual Command Builder and live interactive preview">
+            <div class="gallery-caption">
+              <h3>Full 3-Pane Snippet Studio IDE</h3>
+              <p>Includes a 15-command Visual Command Builder, live interactive preview, prefix-shadow conflict detection, and 15-version local revision history.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card">
+            <img src="assets/screenshot-4-sidepanel.png" alt="TypeSpark docked Chrome Side Panel with Snippets, Sandbox, Page Vars, and local analytics">
+            <div class="gallery-caption">
+              <h3>Docked Chrome Side Panel &amp; Local Analytics</h3>
+              <p>Keep Snippets, a live typing Sandbox, and a Page Vars CSS selector tester open beside your workflow — backed by 14-day on-device stats.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card">
+            <img src="assets/screenshot-1-popup.png" alt="TypeSpark toolbar popup in Obsidian Dark and Studio Light themes">
+            <div class="gallery-caption">
+              <h3>Obsidian Dark &amp; Studio Light Popup</h3>
+              <p>Instant fuzzy search, folder filters, 1-click site pause/resume, Insert/Copy actions, and quick snippet creation right from Chrome's toolbar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="free">
+      <div class="container">
+        <div class="section-head">
+          <h2>100% Free Forever. No Accounts. No Upsells.</h2>
+          <p>Every feature in TypeSpark ships completely unlocked — no 20-snippet cap, no subscription tier, and no telemetry.</p>
+        </div>
+
+        <div class="free-box">
+          <div class="free-head">
+            <div>
+              <span class="pill-tag pill-amber" style="margin-bottom: 6px;">Complete Edition</span>
+              <h3 style="margin: 0; font-size: 1.45rem;">TypeSpark for Chrome</h3>
+            </div>
+            <div class="free-price">$0 <span style="font-size: 0.95rem; font-weight: 500; color: var(--text-muted);">forever</span></div>
+          </div>
+          <ul class="check-list">
+            <li>Unlimited snippets, folders &amp; template length</li>
+            <li>Interactive fill-in forms &amp; live <code>{= expr}</code> formulas</li>
+            <li>Conditional <code>{if}</code> logic &amp; <code>{repeat}</code> loops</li>
+            <li>Multi-field Autopilot with instant <code>Esc</code> abort</li>
+            <li>Toolbar Popup, Chrome Side Panel &amp; 3-Pane Studio</li>
+            <li>15-version local revision history &amp; rollback</li>
+            <li>Portable JSON, CSV &amp; YAML pack import/export</li>
+            <li>100% offline local storage — zero login required</li>
+          </ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a class="btn btn-primary" href="privacy">Inspect Zero-Telemetry Privacy Policy</a>
+            <a class="btn btn-ghost" href="mailto:rodriguezmark321@outlook.com">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 TypeSpark · 100% Free &amp; Local-First Chrome Extension.</div>
+      <div class="footer-links">
+        <a href="../">All Extensions</a>
+        <a href="privacy">Privacy Policy</a>
+        <a href="terms">Terms of Service</a>
+        <a href="mailto:rodriguezmark321@outlook.com">Support: rodriguezmark321@outlook.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

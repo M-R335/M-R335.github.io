@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — TypeSpark</title>
+  <meta name="description" content="TypeSpark Chrome Extension Privacy Policy — 100% local-first storage, zero accounts, zero telemetry, zero remote code, and strict password/OTP/payment field exclusions.">
+  <link rel="icon" type="image/png" href="../assets/icon128.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="top-bar"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../">
+        <img src="../assets/icon128.png" alt="TypeSpark icon">
+        <span>TypeSpark</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../">← All Extensions</a>
+        <a href="../">Home</a>
+        <a href="../#features">Features</a>
+        <a href="../privacy">Privacy</a>
+        <a href="../terms">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-narrow legal-article">
+    <h1>TypeSpark Privacy Policy</h1>
+    <div class="legal-meta">
+      Effective Date: December 5, 2026 · Extension: TypeSpark — Smart Text Expander &amp; Dynamic Templates (Manifest V3)
+    </div>
+
+    <div class="callout">
+      <strong>Plain-English Summary:</strong> TypeSpark is 100% free and runs 100% locally in your browser with zero accounts, zero analytics telemetry, zero ads, zero paywalls, and zero external servers. Your snippets, folders, revision snapshots, preferences, and productivity counters stay exclusively in Chrome's local storage on your device and are never transmitted to us or any third party.
+    </div>
+
+    <h2>1. Data Stored Locally on Your Device</h2>
+    <p>All TypeSpark state is stored exclusively on your computer using Chrome's built-in <code>chrome.storage.local</code> API across five local keys (<code>ts_snippets_v1</code>, <code>ts_folders_v1</code>, <code>ts_settings_v1</code>, <code>ts_stats_v1</code>, <code>ts_history_v1</code>):</p>
+    <ul>
+      <li><strong>Snippets &amp; Folders (<code>ts_snippets_v1</code>, <code>ts_folders_v1</code>):</strong> Your shortcut triggers, labels, plain-text or rich-HTML template bodies, trigger/case modes, pinned flags, and per-snippet or per-folder domain rules.</li>
+      <li><strong>Local Version History (<code>ts_history_v1</code>):</strong> Up to 15 previous saved revisions per snippet so you can roll back edits with one click — stored entirely locally.</li>
+      <li><strong>Extension Preferences (<code>ts_settings_v1</code>):</strong> Global enable toggle, Obsidian Dark / Studio Light theme, inline autocomplete hints toggle, Undo toast toggle, typing speed (WPM) for local time-saved calculations, Autopilot key delay, and disabled domains list.</li>
+      <li><strong>Local Productivity Counters (<code>ts_stats_v1</code>):</strong> Aggregate expansion counts, daily totals, per-snippet usage counts, and characters saved. This counter data never stores raw typed text, webpage content, or visited URLs.</li>
+    </ul>
+
+    <h2>2. How Typing, Clipboard &amp; Page Context Work Locally</h2>
+    <ul>
+      <li><strong>No Keystroke Logging:</strong> While you type in a supported editable input (<code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>contenteditable</code>, or open Shadow DOM input), TypeSpark inspects only a short transient slice of text immediately preceding the cursor in memory to match your configured shortcuts. Unmatched typing is never written to disk, storage, or the network.</li>
+      <li><strong>Password, OTP &amp; Payment Fields Strictly Excluded:</strong> Non-text inputs (<code>type="password"</code>, <code>hidden</code>, <code>file</code>, <code>checkbox</code>, <code>radio</code>) and inputs marked with sensitive <code>autocomplete</code> tokens (<code>one-time-code</code>, <code>cc-number</code>, <code>cc-csc</code>, <code>cc-exp*</code>, <code>current-password</code>, <code>new-password</code>) are strictly ignored and never read or expanded.</li>
+      <li><strong>On-Demand Clipboard Access (<code>{clipboard}</code>):</strong> TypeSpark does <em>not</em> monitor or poll your clipboard in the background. Clipboard text is read only at the exact moment you intentionally expand a snippet containing the <code>{clipboard}</code> command.</li>
+      <li><strong>On-Demand Page Variables (<code>{site: ...}</code>):</strong> Webpage metadata (title, URL, domain) or CSS selector matches are read locally only when you expand a snippet containing a <code>{site: ...}</code> command or actively test a selector inside the Side Panel <strong>Page Vars</strong> tab.</li>
+      <li><strong>Sanitized Rich HTML Insertion:</strong> When inserting rich-text snippets into <code>contenteditable</code> editors, TypeSpark strips <code>&lt;script&gt;</code> tags, inline <code>on*=</code> event attributes, and <code>javascript:</code> URLs before inserting DOM nodes.</li>
+    </ul>
+
+    <h2>3. Chrome Permissions Explained</h2>
+    <table class="legal-table">
+      <thead>
+        <tr>
+          <th>Permission</th>
+          <th>Purpose</th>
+          <th>Sent Off-Device?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>storage</code></td>
+          <td>Persist your snippets, folders, 15-revision history, preferences, and local productivity counters in <code>chrome.storage.local</code> for 100% offline operation.</td>
+          <td>Never</td>
+        </tr>
+        <tr>
+          <td><code>activeTab</code></td>
+          <td>Read the active tab's hostname in the toolbar popup for the 1-click site pause/resume toggle, insert selected snippets into the active tab, and power on-demand Page Vars inspection.</td>
+          <td>Never</td>
+        </tr>
+        <tr>
+          <td><code>sidePanel</code></td>
+          <td>Display TypeSpark's optional docked Side Panel companion (<code>src/ui/sidepanel.html</code>) with Snippets, Live Sandbox, and Page Vars CSS selector testing.</td>
+          <td>Never</td>
+        </tr>
+        <tr>
+          <td><code>contextMenus</code></td>
+          <td>Register right-click actions to save highlighted webpage text as a new snippet and open the Side Panel or Studio dashboard.</td>
+          <td>Never</td>
+        </tr>
+        <tr>
+          <td><code>clipboardRead</code></td>
+          <td>Read system clipboard text strictly on demand at the exact moment you expand a snippet containing <code>{clipboard}</code>. Never polled in the background.</td>
+          <td>Never</td>
+        </tr>
+        <tr>
+          <td><code>scripting</code></td>
+          <td>Support safe local coordination between extension surfaces and active tabs for snippet insertion, Command Palette, and Page Vars inspection.</td>
+          <td>Never</td>
+        </tr>
+        <tr>
+          <td><code>host_permissions: &lt;all_urls&gt;</code></td>
+          <td>Allow TypeSpark's local content script to detect user-configured shortcuts in editable fields across webpages, render isolated Shadow DOM overlays (autocomplete, Fill-In Form Modal, Command Palette, Undo toast), and evaluate <code>{site: ...}</code> variables locally. Password, OTP, and payment inputs are strictly excluded.</td>
+          <td>Never</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Zero Network Calls &amp; Manifest V3 Security</h2>
+    <ul>
+      <li><strong>Zero External Network Requests:</strong> TypeSpark makes zero network calls to any backend, analytics provider, or license server. All parsing, formula evaluation (<code>{=}</code>), date/business-day math (<code>{time}</code>), rich-HTML rendering, Autopilot stepping, and pack imports/exports run 100% locally inside Chrome.</li>
+      <li><strong>No Remote Code &amp; No <code>eval()</code>:</strong> All code is bundled inside the signed Chrome Web Store archive under strict Manifest V3 CSP (<code>script-src 'self'; object-src 'self'</code>) with zero <code>eval()</code>, zero <code>new Function()</code>, and zero remote scripts.</li>
+    </ul>
+
+    <h2>5. Chrome Web Store User Data Policy &amp; Limited Use</h2>
+    <p>TypeSpark does not collect, sell, rent, or transfer user data to third parties. All local Chrome API usage strictly adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq" target="_blank" rel="noopener noreferrer">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>6. Your Control: Export &amp; Delete Anytime</h2>
+    <ul>
+      <li><strong>Export:</strong> Open <strong>TypeSpark Studio → Import &amp; Export</strong> to export your entire snippet library or any folder as a portable <code>.json</code> pack anytime.</li>
+      <li><strong>Delete:</strong> Open <strong>TypeSpark Studio → Settings</strong> to reset local data, delete individual snippets/folders, or uninstall TypeSpark from <code>chrome://extensions</code> to permanently remove all locally stored data.</li>
+    </ul>
+
+    <h2>7. Contact</h2>
+    <p>For privacy questions, data inquiries, or security disclosures, email <a href="mailto:rodriguezmark321@outlook.com">rodriguezmark321@outlook.com</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 TypeSpark</div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../privacy">Privacy Policy</a>
+        <a href="../terms">Terms of Service</a>
+        <a href="mailto:rodriguezmark321@outlook.com">rodriguezmark321@outlook.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
